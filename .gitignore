@@ -1,0 +1,57 @@
+# =========================
+# dependencies
+# =========================
+node_modules/
+.pnpm-store/
+
+# =========================
+# build outputs
+# =========================
+dist/
+build/
+coverage/
+
+# Vite
+.vite/
+*.local
+
+# Turbo / Nx cache
+.turbo/
+.nx/
+
+# TypeScript
+*.tsbuildinfo
+
+# logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# env files
+.env
+.env.local
+.env.*.local
+
+# keep examples
+!.env.example
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+.idea/
+.DS_Store
+Thumbs.db
+
+# test / temporary
+.cache/
+.temp/
+tmp/
+
+# package manager conflicts
+package-lock.json
+yarn.lock

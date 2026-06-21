@@ -1,0 +1,21 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		// ============ 模块解析 ============
+		"allowImportingTsExtensions": true,
+		"noEmit": true,
+
+		// ============ 路径别名 ============
+		"paths": {
+			"@/*": ["./src/*"],
+			"@docs/*": ["./docs/*"]
+		},
+
+		// ============ 浏览器端类型 ============
+		"types": ["vite/client"]
+	},
+
+	"include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue", "src/**/*.d.ts", "env.d.ts"],
+
+	"exclude": ["node_modules", "dist"]
+}

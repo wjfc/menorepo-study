@@ -1,0 +1,40 @@
+{
+	"name": "monorepo-v3-ts-vite",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"dev:pc": "pnpm --filter pc dev",
+		"build:pc": "pnpm --filter pc build",
+		"format": "prettier . --write",
+		"format:check": "prettier . --check",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"prepare": "husky"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"packageManager": "pnpm@11.8.0",
+	"type": "module",
+	"private": true,
+	"devDependencies": {
+		"@commitlint/cli": "^21.0.2",
+		"@commitlint/config-conventional": "^21.0.2",
+		"@eslint/js": "^10.0.1",
+		"cross-env": "^10.1.0",
+		"eslint": "^10.5.0",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-vue": "^10.9.2",
+		"globals": "^17.6.0",
+		"husky": "^9.1.7",
+		"less": "^4.6.6",
+		"lint-staged": "^17.0.7",
+		"prettier": "^3.8.4",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.61.1",
+		"vite": "^8.0.16",
+		"vue-tsc": "^3.3.5"
+	}
+}

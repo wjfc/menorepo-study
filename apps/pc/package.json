@@ -1,0 +1,35 @@
+{
+	"name": "pc",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"dev": "vite",
+		"type-check": "vue-tsc --noEmit",
+		"build": "vue-tsc --noEmit && vite build",
+		"build:debug": "vite build --debug",
+		"build:watch": "cross-env VITE_ANALYZE=true vite build --watch --mode production",
+		"prod": "npm run build && npm run preview",
+		"preview": "vite preview",
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "module",
+	"dependencies": {
+		"@ant-design/icons-vue": "^7.0.1",
+		"@packages/utils": "workspace:*",
+		"ant-design-vue": "^4.2.6",
+		"markdown-it": "^14.2.0",
+		"pinia": "^3.0.4",
+		"vue": "^3.5.38",
+		"vue-router": "^5.1.0"
+	},
+	"devDependencies": {
+		"@types/markdown-it": "^14.1.2",
+		"@vitejs/plugin-vue": "^6.0.7",
+		"rollup-plugin-visualizer": "^7.0.1",
+		"unplugin-vue-components": "^32.1.0"
+	}
+}

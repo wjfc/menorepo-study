@@ -1,0 +1,136 @@
+<template>
+	<a-layout class="app-shell">
+		<a-layout-sider class="app-sider" :width="236" breakpoint="lg" collapsed-width="0">
+			<div class="brand">
+				<span class="brand-mark">V</span>
+				<div>
+					<strong>Vite 优化实验台</strong>
+					<small>Vue 3 + Ant Design Vue</small>
+				</div>
+			</div>
+
+			<nav class="nav-list">
+				<RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item">
+					<component :is="item.icon" />
+					<span>{{ item.label }}</span>
+				</RouterLink>
+			</nav>
+		</a-layout-sider>
+
+		<a-layout>
+			<a-layout-header class="app-header">
+				<div>
+					<strong>Optimization Workspace</strong>
+					<span>观察冷启动、HMR、构建体积和 chunk 分布</span>
+				</div>
+				<a-tag color="processing">Vite {{ viteMode }}</a-tag>
+			</a-layout-header>
+			<a-layout-content class="app-content">
+				<RouterView />
+			</a-layout-content>
+		</a-layout>
+	</a-layout>
+</template>
+
+<script setup lang="ts">
+import {
+	AppstoreOutlined,
+	AreaChartOutlined,
+	ControlOutlined,
+	DatabaseOutlined,
+	ExperimentOutlined,
+	FileSearchOutlined,
+	HomeOutlined,
+} from '@ant-design/icons-vue'
+
+const viteMode = import.meta.env.MODE
+
+const navItems = [
+	{ path: '/home', label: '起点', icon: HomeOutlined },
+	{ path: '/analytics', label: '数据看板', icon: AreaChartOutlined },
+	{ path: '/catalog', label: '商品矩阵', icon: AppstoreOutlined },
+	{ path: '/reports', label: '报告中心', icon: FileSearchOutlined },
+	{ path: '/operations', label: '运营监控', icon: DatabaseOutlined },
+	{ path: '/lab', label: '优化实验', icon: ExperimentOutlined },
+	{ path: '/settings', label: '配置中心', icon: ControlOutlined },
+]
+</script>
+
+<style scoped lang="less">
+.app-shell {
+	min-height: 100vh;
+}
+
+.app-sider {
+	background: #18202f;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 72px;
+	padding: 16px 18px;
+	color: #fff;
+
+	small {
+		display: block;
+		margin-top: 4px;
+		color: #9aa9bc;
+		font-size: 12px;
+	}
+}
+
+.brand-mark {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: #2fbf8f;
+	color: #092317;
+	font-weight: 800;
+}
+
+.nav-list {
+	display: grid;
+	gap: 4px;
+	padding: 0 10px 18px;
+}
+
+.nav-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 42px;
+	padding: 0 12px;
+	border-radius: 8px;
+	color: #c7d2e2;
+
+	&:hover,
+	&.router-link-active {
+		background: #253149;
+		color: #ffffff;
+	}
+}
+
+.app-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 64px;
+	padding: 0 24px;
+	border-bottom: 1px solid #e4e9f2;
+	background: #ffffff;
+
+	span {
+		margin-left: 10px;
+		color: #65758b;
+		font-size: 13px;
+	}
+}
+
+.app-content {
+	padding: 22px;
+}
+</style>
