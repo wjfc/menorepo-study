@@ -11,7 +11,9 @@
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",
 		"test": "echo \"Error: no test specified\" && exit 1",
-		"prepare": "husky"
+		"prepare": "husky",
+		"lint:staged": "lint-staged",
+		"commitlint": "commitlint --edit"
 	},
 	"keywords": [],
 	"author": "",

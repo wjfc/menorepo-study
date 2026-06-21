@@ -11,6 +11,7 @@
  * feat: add login page
  * fix(router): fix redirect bug
  * chore: update eslint config
+ * git commit -m "chore: add commit rules"
  */
 module.exports = {
   /**
