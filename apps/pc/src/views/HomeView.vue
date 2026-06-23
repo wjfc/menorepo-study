@@ -7,9 +7,16 @@
 			</div>
 			<a-button type="primary" @click="refresh">刷新模拟数据1</a-button>
 		</header>
-		<div class="markdown-doc">
-			<VITE_QUDOC></VITE_QUDOC>
-		</div>
+		<PermissionButton
+			permission="user:delete"
+			:permissions="permissions"
+			danger
+			no-permission="disabled"
+			disabled-tip="暂无删除权限"
+		>
+			删除用户</PermissionButton
+		>
+		<div class="markdown-doc"></div>
 		<div class="home-grid">
 			<MetricCard title="当前模块数" :value="moduleCount" suffix="files" tone="green" />
 			<MetricCard title="模拟商品量" :value="productCount" suffix="items" tone="orange" />
@@ -26,13 +33,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import MetricCard from '@/components/MetricCard.vue'
 import { labArticles } from '@/data/labArticles'
 import { productCatalog } from '@/data/products'
 import { useUserStore } from '@/stores/user'
 import { formatToday } from '@packages/utils'
-import VITE_QUDOC from '@docs/VITE_QUESTION.md'
+import { PermissionButton } from '@packages/fc-components'
+// import VITE_QUDOC from '@docs/VITE_QUESTION.md'
 
 const userStore = useUserStore()
 userStore.setToken('1234567890')
@@ -48,4 +56,6 @@ const moduleCount = 34
 function refresh() {
 	userStore.setUsername(`admin-${Math.floor(Math.random() * 1000)}`)
 }
+
+const permissions = ref(['user:create', 'user:update'])
 </script>

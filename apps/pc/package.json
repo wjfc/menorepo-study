@@ -19,6 +19,7 @@
 	"type": "module",
 	"dependencies": {
 		"@ant-design/icons-vue": "^7.0.1",
+		"@packages/fc-components": "workspace:*",
 		"@packages/utils": "workspace:*",
 		"ant-design-vue": "^4.2.6",
 		"markdown-it": "^14.2.0",

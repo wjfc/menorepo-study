@@ -32,6 +32,7 @@ declare module 'vue' {
     ATabPane: typeof import('ant-design-vue/es')['TabPane']
     ATabs: typeof import('ant-design-vue/es')['Tabs']
     ATag: typeof import('ant-design-vue/es')['Tag']
+    ATooltip: typeof import('ant-design-vue/es')['Tooltip']
     ChartBars: typeof import('./components/ChartBars.vue')['default']
     DataGrid: typeof import('./components/DataGrid.vue')['default']
     HeatmapGrid: typeof import('./components/HeatmapGrid.vue')['default']
