@@ -9,12 +9,32 @@
 				</div>
 			</div>
 
-			<nav class="nav-list">
-				<RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item">
-					<component :is="item.icon" />
-					<span>{{ item.label }}</span>
-				</RouterLink>
-			</nav>
+			<a-menu
+				class="app-menu"
+				mode="inline"
+				theme="dark"
+				:selected-keys="selectedKeys"
+				:open-keys="openKeys"
+				@click="handleMenuClick"
+			>
+				<template v-for="item in navItems" :key="item.path">
+					<a-sub-menu v-if="item.children?.length" :key="item.path">
+						<template #icon>
+							<component :is="item.icon" />
+						</template>
+						<template #title>{{ item.label }}</template>
+						<a-menu-item v-for="child in item.children" :key="child.path">
+							{{ child.label }}
+						</a-menu-item>
+					</a-sub-menu>
+					<a-menu-item v-else :key="item.path">
+						<template #icon>
+							<component :is="item.icon" />
+						</template>
+						{{ item.label }}
+					</a-menu-item>
+				</template>
+			</a-menu>
 		</a-layout-sider>
 
 		<a-layout>
@@ -33,6 +53,8 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import {
 	AppstoreOutlined,
 	AreaChartOutlined,
@@ -40,20 +62,40 @@ import {
 	DatabaseOutlined,
 	ExperimentOutlined,
 	FileSearchOutlined,
+	FileTextOutlined,
 	HomeOutlined,
 } from '@ant-design/icons-vue'
 
 const viteMode = import.meta.env.MODE
+const route = useRoute()
+const router = useRouter()
 
 const navItems = [
 	{ path: '/home', label: '起点', icon: HomeOutlined },
 	{ path: '/analytics', label: '数据看板', icon: AreaChartOutlined },
 	{ path: '/catalog', label: '商品矩阵', icon: AppstoreOutlined },
 	{ path: '/reports', label: '报告中心', icon: FileSearchOutlined },
+	{
+		path: '/cms',
+		label: '内容管理',
+		icon: FileTextOutlined,
+		children: [
+			{ path: '/cms/articles', label: '内容列表' },
+			{ path: '/cms/categories', label: '栏目管理' },
+			{ path: '/cms/assets', label: '素材库' },
+		],
+	},
 	{ path: '/operations', label: '运营监控', icon: DatabaseOutlined },
 	{ path: '/lab', label: '优化实验', icon: ExperimentOutlined },
 	{ path: '/settings', label: '配置中心', icon: ControlOutlined },
 ]
+
+const selectedKeys = computed(() => [route.path])
+const openKeys = computed(() => (route.path.startsWith('/cms') ? ['/cms'] : []))
+
+const handleMenuClick = ({ key }: { key: string | number }) => {
+	router.push(String(key))
+}
 </script>
 
 <style scoped lang="less">
@@ -92,28 +134,10 @@ const navItems = [
 	font-weight: 800;
 }
 
-.nav-list {
-	display: grid;
-	gap: 4px;
-	padding: 0 10px 18px;
+.app-menu {
+	border-inline-end: 0;
+	background: transparent;
 }
-
-.nav-item {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	min-height: 42px;
-	padding: 0 12px;
-	border-radius: 8px;
-	color: #c7d2e2;
-
-	&:hover,
-	&.router-link-active {
-		background: #253149;
-		color: #ffffff;
-	}
-}
-
 .app-header {
 	display: flex;
 	align-items: center;

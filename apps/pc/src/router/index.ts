@@ -22,6 +22,25 @@ const routes = [
 		component: () => import('@/views/ReportsView.vue'),
 	},
 	{
+		path: '/cms',
+		component: () => import('@/views/CmsView.vue'),
+		redirect: '/cms/articles',
+		children: [
+			{
+				path: 'articles',
+				component: () => import('@/views/cms/CmsArticlesView.vue'),
+			},
+			{
+				path: 'categories',
+				component: () => import('@/views/cms/CmsCategoriesView.vue'),
+			},
+			{
+				path: 'assets',
+				component: () => import('@/views/cms/CmsAssetsView.vue'),
+			},
+		],
+	},
+	{
 		path: '/operations',
 		component: () => import('@/views/OperationsView.vue'),
 	},
