@@ -27,6 +27,7 @@ declare module 'vue' {
     AMenu: typeof import('ant-design-vue/es')['Menu']
     AMenuItem: typeof import('ant-design-vue/es')['MenuItem']
     AppShell: typeof import('./components/AppShell.vue')['default']
+    AResult: typeof import('ant-design-vue/es')['Result']
     ASegmented: typeof import('ant-design-vue/es')['Segmented']
     ASlider: typeof import('ant-design-vue/es')['Slider']
     ASpace: typeof import('ant-design-vue/es')['Space']
