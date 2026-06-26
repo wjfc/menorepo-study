@@ -65,10 +65,13 @@ import {
 	FileTextOutlined,
 	HomeOutlined,
 } from '@ant-design/icons-vue'
+import { getUserMenus } from '@/api/user'
 
 const viteMode = import.meta.env.MODE
 const route = useRoute()
 const router = useRouter()
+
+getUserMenus()
 
 const navItems = [
 	{ path: '/home', label: '起点', icon: HomeOutlined },

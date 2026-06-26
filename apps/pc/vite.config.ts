@@ -40,6 +40,14 @@ export default defineConfig(async ({ command, mode }) => {
 
 	return {
 		plugins,
+		server: {
+			proxy: {
+				'/m1': {
+					target: 'https://m1.apifoxmock.com',
+					changeOrigin: true,
+				},
+			},
+		},
 		build: {
 			rollupOptions: {
 				output: {
