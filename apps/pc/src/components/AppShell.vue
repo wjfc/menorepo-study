@@ -17,21 +17,24 @@
 				:open-keys="openKeys"
 				@click="handleMenuClick"
 			>
-				<template v-for="item in navItems" :key="item.path">
-					<a-sub-menu v-if="item.children?.length" :key="item.path">
-						<template #icon>
-							<component :is="item.icon" />
+				<template v-for="item in navItems" :key="item.id">
+					<a-sub-menu v-if="item.children?.length" :key="`sub:${item.path}`">
+						<template v-if="item.icon" #icon>
+							<component :is="resolveMenuIcon(item.icon)" />
 						</template>
-						<template #title>{{ item.label }}</template>
+						<template #title>{{ item.title }}</template>
 						<a-menu-item v-for="child in item.children" :key="child.path">
-							{{ child.label }}
+							<template v-if="child.icon" #icon>
+								<component :is="resolveMenuIcon(child.icon)" />
+							</template>
+							{{ child.title }}
 						</a-menu-item>
 					</a-sub-menu>
 					<a-menu-item v-else :key="item.path">
-						<template #icon>
-							<component :is="item.icon" />
+						<template v-if="item.icon" #icon>
+							<component :is="resolveMenuIcon(item.icon)" />
 						</template>
-						{{ item.label }}
+						{{ item.title }}
 					</a-menu-item>
 				</template>
 			</a-menu>
@@ -43,7 +46,7 @@
 					<strong>Optimization Workspace</strong>
 					<span>观察冷启动、HMR、构建体积和 chunk 分布</span>
 				</div>
-				<a-tag color="processing">Vite {{ viteMode }}</a-tag>
+				<a-tag color="processing">Vite</a-tag>
 			</a-layout-header>
 			<a-layout-content class="app-content">
 				<RouterView />
@@ -53,51 +56,68 @@
 </template>
 
 <script setup lang="ts">
+import type { Component } from 'vue'
+import { useUserStore } from '@/stores/user'
 import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
 import {
-	AppstoreOutlined,
-	AreaChartOutlined,
-	ControlOutlined,
-	DatabaseOutlined,
-	ExperimentOutlined,
-	FileSearchOutlined,
-	FileTextOutlined,
 	HomeOutlined,
+	BarChartOutlined,
+	AppstoreOutlined,
+	FileTextOutlined,
+	SettingOutlined,
+	UserOutlined,
+	TeamOutlined,
+	DatabaseOutlined,
+	ProfileOutlined,
 } from '@ant-design/icons-vue'
-import { getUserMenus } from '@/api/user'
+import type { MenuProps } from 'ant-design-vue'
+import { useRoute, useRouter } from 'vue-router'
 
-const viteMode = import.meta.env.MODE
-const route = useRoute()
 const router = useRouter()
+const route = useRoute()
+const userStore = useUserStore()
+const menuIconMap = {
+	HomeOutlined,
+	BarChartOutlined,
+	AppstoreOutlined,
+	FileTextOutlined,
+	SettingOutlined,
+	UserOutlined,
+	TeamOutlined,
+	DatabaseOutlined,
+	ProfileOutlined,
+} satisfies Record<string, Component>
+type MenuIconKey = keyof typeof menuIconMap
+type MenuClickHandler = NonNullable<MenuProps['onClick']>
 
-getUserMenus()
+function resolveMenuIcon(icon?: string) {
+	if (!icon) return undefined
 
-const navItems = [
-	{ path: '/home', label: '起点', icon: HomeOutlined },
-	{ path: '/analytics', label: '数据看板', icon: AreaChartOutlined },
-	{ path: '/catalog', label: '商品矩阵', icon: AppstoreOutlined },
-	{ path: '/reports', label: '报告中心', icon: FileSearchOutlined },
-	{
-		path: '/cms',
-		label: '内容管理',
-		icon: FileTextOutlined,
-		children: [
-			{ path: '/cms/articles', label: '内容列表' },
-			{ path: '/cms/categories', label: '栏目管理' },
-			{ path: '/cms/assets', label: '素材库' },
-		],
-	},
-	{ path: '/operations', label: '运营监控', icon: DatabaseOutlined },
-	{ path: '/lab', label: '优化实验', icon: ExperimentOutlined },
-	{ path: '/settings', label: '配置中心', icon: ControlOutlined },
-]
+	return menuIconMap[icon as MenuIconKey]
+}
 
-const selectedKeys = computed(() => [route.path])
-const openKeys = computed(() => (route.path.startsWith('/cms') ? ['/cms'] : []))
+const navItems = computed(() => {
+	return userStore.menus
+})
 
-const handleMenuClick = ({ key }: { key: string | number }) => {
-	router.push(String(key))
+const selectedKeys = computed(() => {
+	return [route.path]
+})
+
+const openKeys = computed(() => {
+	const parent = navItems.value.find((item) => {
+		return item.children?.some((child) => child.path === route.path)
+	})
+
+	return parent ? [`sub:${parent.path}`] : []
+})
+
+const handleMenuClick: MenuClickHandler = ({ key }) => {
+	const path = String(key)
+
+	if (path === route.path) return
+
+	router.push(path)
 }
 </script>
 
