@@ -8,5 +8,8 @@ interface Category {
 export function getCategoryList() {
 	return get<Category[]>('/categoryList', {
 		repeatRequestStrategy: 'blockCurrent',
+		retry: true,
+		retryCount: 3,
+		retryDelay: 1000,
 	})
 }

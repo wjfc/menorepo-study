@@ -5,6 +5,7 @@ import axios, {
 } from 'axios'
 import type { ApiResponse } from '@/types/api'
 import { addPendingRequest, removePendingRequest } from './pending'
+import { shouldRetry, retry } from './retry'
 
 const DEFAULT_BASE_URL = '/m1/4932691-4590024-default'
 const SUCCESS_CODES = new Set([0, 200])
@@ -41,16 +42,6 @@ function setHeader(config: InternalAxiosRequestConfig, key: string, value: strin
 
 function getToken() {
 	return localStorage.getItem('token') || ''
-}
-
-function normalizeError(
-	error: AxiosError<{ message?: string; code?: number | string }>,
-): RequestError {
-	return {
-		code: error.response?.data?.code || error.code,
-		message: error.response?.data?.message || error.message || '请求失败',
-		status: error.response?.status,
-	}
 }
 
 service.interceptors.request.use(
@@ -97,9 +88,18 @@ service.interceptors.response.use(
 
 		return body.data
 	},
-	(error: AxiosError<{ message?: string; code?: number | string }>) => {
-		removePendingRequest(error.config)
-		Promise.reject(normalizeError(error))
+	async (error: AxiosError) => {
+		const config = error.config
+		if (config) {
+			removePendingRequest(config)
+		}
+		if (!config) {
+			return Promise.reject(error)
+		}
+		if (!shouldRetry(error)) {
+			return Promise.reject(error)
+		}
+		return retry(error, service)
 	},
 )
 

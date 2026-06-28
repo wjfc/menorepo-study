@@ -24,10 +24,6 @@ export function getRequestKey(config: InternalAxiosRequestConfig): string {
 
 export function addPendingRequest(config: InternalAxiosRequestConfig) {
 	const key = getRequestKey(config)
-
-	console.log('发起请求:', key)
-	console.log('当前 config:', config)
-
 	config.__requestKey = key
 
 	const strategy = config.repeatRequestStrategy || 'cancelPrevious'
