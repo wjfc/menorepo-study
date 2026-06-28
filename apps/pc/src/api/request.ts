@@ -3,7 +3,7 @@
 	type AxiosRequestConfig,
 	type InternalAxiosRequestConfig,
 } from 'axios'
-import type { ApiResponse } from '@/router/types'
+import type { ApiResponse } from '@/types/api'
 
 const DEFAULT_BASE_URL = '/m1/4932691-4590024-default'
 const SUCCESS_CODES = new Set([0, 200])
@@ -17,9 +17,6 @@ export interface RequestError {
 const service = axios.create({
 	baseURL: import.meta.env.VITE_API_BASE_URL || DEFAULT_BASE_URL,
 	timeout: 10000,
-	headers: {
-		apifoxToken: 'e8IzHWBNdKLMAEwH85rWyAuRniRWof7d',
-	},
 })
 
 function isApiResponse<T>(value: unknown): value is ApiResponse<T> {

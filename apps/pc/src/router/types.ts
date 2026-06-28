@@ -15,9 +15,3 @@ export interface UserPermissionData {
 	permissions: string[]
 	menus: BackendMenu[]
 }
-
-export interface ApiResponse<T> {
-	code: number
-	message: string
-	data: T
-}
