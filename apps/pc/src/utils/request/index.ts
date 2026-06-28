@@ -1,9 +1,10 @@
-﻿import axios, {
+import axios, {
 	type AxiosError,
 	type AxiosRequestConfig,
 	type InternalAxiosRequestConfig,
 } from 'axios'
 import type { ApiResponse } from '@/types/api'
+import { addPendingRequest, removePendingRequest } from './pending'
 
 const DEFAULT_BASE_URL = '/m1/4932691-4590024-default'
 const SUCCESS_CODES = new Set([0, 200])
@@ -52,23 +53,34 @@ function normalizeError(
 	}
 }
 
-service.interceptors.request.use((config) => {
-	const token = getToken()
-	const apifoxMockToken = import.meta.env.VITE_APIFOX_MOCK_TOKEN
+service.interceptors.request.use(
+	(config) => {
+		const token = getToken()
+		const apifoxMockToken = import.meta.env.VITE_APIFOX_MOCK_TOKEN
 
-	if (token) {
-		setHeader(config, 'Authorization', `Bearer ${token}`)
-	}
+		if (token) {
+			setHeader(config, 'Authorization', `Bearer ${token}`)
+		}
 
-	if (apifoxMockToken) {
-		setHeader(config, 'apifoxToken', apifoxMockToken)
-	}
+		if (apifoxMockToken) {
+			setHeader(config, 'apifoxToken', apifoxMockToken)
+		}
 
-	return config
-})
+		// 默认开启重复请求拦截
+		if (config.cancelRepeatRequest !== false) {
+			addPendingRequest(config)
+		}
+
+		return config
+	},
+	(error) => {
+		return Promise.reject(error)
+	},
+)
 
 service.interceptors.response.use(
 	(response) => {
+		removePendingRequest(response.config)
 		const body = response.data
 
 		if (!isApiResponse(body)) {
@@ -85,8 +97,10 @@ service.interceptors.response.use(
 
 		return body.data
 	},
-	(error: AxiosError<{ message?: string; code?: number | string }>) =>
-		Promise.reject(normalizeError(error)),
+	(error: AxiosError<{ message?: string; code?: number | string }>) => {
+		removePendingRequest(error.config)
+		Promise.reject(normalizeError(error))
+	},
 )
 
 export function request<T = unknown>(config: AxiosRequestConfig) {
