@@ -46,12 +46,16 @@ export default defineConfig(async ({ command, mode }) => {
 					target: 'https://m1.apifoxmock.com',
 					changeOrigin: true,
 				},
+				'/api': {
+					target: 'http://localhost:8080',
+					changeOrigin: true,
+				},
 			},
 		},
 		build: {
 			rollupOptions: {
 				output: {
-					manualChunks(id) {
+					manualChunks(id: string): string | undefined {
 						const normalizedId = id.replace(/\\/g, '/')
 
 						// 1. Vue 核心单独拆，稳定，适合长期缓存
@@ -68,6 +72,8 @@ export default defineConfig(async ({ command, mode }) => {
 						if (normalizedId.includes('/node_modules/@ant-design/icons-vue/')) {
 							return 'chunk-antd-icons'
 						}
+
+						return undefined
 					},
 				},
 			},

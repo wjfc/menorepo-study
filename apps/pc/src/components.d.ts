@@ -45,5 +45,6 @@ declare module 'vue' {
     ModuleProbe: typeof import('./components/ModuleProbe.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    VirtualList: typeof import('./components/VirtualList.vue')['default']
   }
 }

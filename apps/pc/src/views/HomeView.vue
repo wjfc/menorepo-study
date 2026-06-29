@@ -29,12 +29,14 @@
 			type="info"
 			show-icon
 		/>
+		<VirtualList></VirtualList>
 	</section>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import MetricCard from '@/components/MetricCard.vue'
+import VirtualList from '@/components/VirtualList.vue'
 import { labArticles } from '@/data/labArticles'
 import { productCatalog } from '@/data/products'
 import { useUserStore } from '@/stores/user'
