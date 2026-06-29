@@ -2,6 +2,17 @@ import type { RouteRecordRaw } from 'vue-router'
 
 export const constantRoutes: RouteRecordRaw[] = [
 	{
+		path: '/',
+		redirect: '/home',
+	},
+	{
+		path: '/login',
+		component: () => import('@/views/LoginView.vue'),
+		meta: {
+			title: '登录',
+		},
+	},
+	{
 		path: '/empty',
 		component: () => import('@/views/Empty.vue'),
 	},
