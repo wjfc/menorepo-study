@@ -6,8 +6,18 @@ import { useUserStore } from '@/stores/user'
 
 let hasAddedDynamicRoutes = false
 let hasAddedNotFoundRoute = false
+const removeRouteCallbacks: Array<() => void> = []
 const LOGIN_PATH = '/login'
 const WHITE_LIST = new Set([LOGIN_PATH, '/403', '/404'])
+
+export function resetDynamicRoutes() {
+	removeRouteCallbacks.forEach((removeRoute) => {
+		removeRoute()
+	})
+	removeRouteCallbacks.length = 0
+	hasAddedDynamicRoutes = false
+	hasAddedNotFoundRoute = false
+}
 
 router.beforeEach(async (to) => {
 	const userStore = useUserStore()
@@ -41,11 +51,11 @@ router.beforeEach(async (to) => {
 			userStore.setMenus(menus)
 			const dynamicRoutes = generateRoutes(menus)
 			dynamicRoutes.forEach((route) => {
-				router.addRoute(route)
+				removeRouteCallbacks.push(router.addRoute(route))
 			})
 			hasAddedDynamicRoutes = true
 			if (!hasAddedNotFoundRoute) {
-				router.addRoute(notFoundRoute)
+				removeRouteCallbacks.push(router.addRoute(notFoundRoute))
 				hasAddedNotFoundRoute = true
 			}
 			return {

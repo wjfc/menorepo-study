@@ -46,7 +46,15 @@
 					<strong>Optimization Workspace</strong>
 					<span>观察冷启动、HMR、构建体积和 chunk 分布</span>
 				</div>
-				<a-tag color="processing">Vite</a-tag>
+				<div class="header-actions">
+					<a-tag color="processing">Vite</a-tag>
+					<a-button type="link" danger @click="handleLogout">
+						<template #icon>
+							<LogoutOutlined />
+						</template>
+						&#36864;&#20986;&#30331;&#24405;
+					</a-button>
+				</div>
 			</a-layout-header>
 			<a-layout-content class="app-content">
 				<RouterView />
@@ -69,9 +77,11 @@ import {
 	TeamOutlined,
 	DatabaseOutlined,
 	ProfileOutlined,
+	LogoutOutlined,
 } from '@ant-design/icons-vue'
-import type { MenuProps } from 'ant-design-vue'
+import { message, type MenuProps } from 'ant-design-vue'
 import { useRoute, useRouter } from 'vue-router'
+import { resetDynamicRoutes } from '@/router/permission'
 
 const router = useRouter()
 const route = useRoute()
@@ -118,6 +128,13 @@ const handleMenuClick: MenuClickHandler = ({ key }) => {
 	if (path === route.path) return
 
 	router.push(path)
+}
+
+function handleLogout() {
+	userStore.clearUser()
+	resetDynamicRoutes()
+	message.success('\u5df2\u9000\u51fa\u767b\u5f55')
+	router.replace('/login')
 }
 </script>
 
@@ -175,6 +192,12 @@ const handleMenuClick: MenuClickHandler = ({ key }) => {
 		color: #65758b;
 		font-size: 13px;
 	}
+}
+
+.header-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
 }
 
 .app-content {
