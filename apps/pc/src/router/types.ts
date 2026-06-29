@@ -10,8 +10,3 @@ export interface BackendMenu {
 	hidden: boolean
 	children?: BackendMenu[]
 }
-
-export interface UserPermissionData {
-	permissions: string[]
-	menus: BackendMenu[]
-}

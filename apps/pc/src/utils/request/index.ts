@@ -7,7 +7,7 @@ import type { ApiResponse } from '@/types/api'
 import { addPendingRequest, removePendingRequest } from './pending'
 import { shouldRetry, retry } from './retry'
 
-const DEFAULT_BASE_URL = '/m1/4932691-4590024-default'
+const DEFAULT_BASE_URL = '/api'
 const SUCCESS_CODES = new Set([0, 200])
 
 export interface RequestError {

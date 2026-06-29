@@ -13,9 +13,7 @@ router.beforeEach(async (to) => {
 		return true
 	} else {
 		try {
-			const res = await getUserPermissionData()
-			const { permissions, menus } = res
-			userStore.setPermissions(permissions)
+			const menus = await getUserPermissionData()
 			userStore.setMenus(menus)
 			const dynamicRoutes = generateRoutes(menus)
 			dynamicRoutes.forEach((route) => {

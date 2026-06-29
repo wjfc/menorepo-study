@@ -55,7 +55,7 @@ export default defineConfig(async ({ command, mode }) => {
 		build: {
 			rollupOptions: {
 				output: {
-					manualChunks(id: string): string | undefined {
+					manualChunks(id: string) {
 						const normalizedId = id.replace(/\\/g, '/')
 
 						// 1. Vue 核心单独拆，稳定，适合长期缓存
@@ -72,8 +72,6 @@ export default defineConfig(async ({ command, mode }) => {
 						if (normalizedId.includes('/node_modules/@ant-design/icons-vue/')) {
 							return 'chunk-antd-icons'
 						}
-
-						return undefined
 					},
 				},
 			},

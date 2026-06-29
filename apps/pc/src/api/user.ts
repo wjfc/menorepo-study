@@ -1,6 +1,6 @@
 ﻿import { get } from '@/utils/request/index'
-import type { UserPermissionData } from '@/router/types'
+import type { BackendMenu } from '@/router/types'
 
 export function getUserPermissionData() {
-	return get<UserPermissionData>('/menu')
+	return get<BackendMenu[]>('/menus')
 }
