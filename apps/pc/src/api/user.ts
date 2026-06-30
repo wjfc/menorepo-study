@@ -22,6 +22,6 @@ export function login(data: LoginParams) {
 	return post<LoginResult, LoginParams>('/login', data)
 }
 
-export function getUserPermissionData() {
-	return get<BackendMenu[]>('/menus')
+export function getUserPermissionData(userId: string) {
+	return get<BackendMenu[]>(`/users/${userId}/menus`)
 }

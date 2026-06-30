@@ -47,14 +47,9 @@ function getToken() {
 service.interceptors.request.use(
 	(config) => {
 		const token = getToken()
-		const apifoxMockToken = import.meta.env.VITE_APIFOX_MOCK_TOKEN
 
 		if (token) {
 			setHeader(config, 'Authorization', `Bearer ${token}`)
-		}
-
-		if (apifoxMockToken) {
-			setHeader(config, 'apifoxToken', apifoxMockToken)
 		}
 
 		// 默认开启重复请求拦截

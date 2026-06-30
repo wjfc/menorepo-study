@@ -46,8 +46,6 @@ import { getCategoryList } from '@/api/category'
 // import VITE_QUDOC from '@docs/VITE_QUESTION.md'
 
 const userStore = useUserStore()
-userStore.setToken('1234567890')
-userStore.setUsername('admin')
 
 const today = formatToday('YYYY-MM-DD HH:mm:ss')
 

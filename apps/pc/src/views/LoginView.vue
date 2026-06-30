@@ -85,8 +85,9 @@ async function handleSubmit() {
 		})
 		userStore.setToken(result.token)
 		const user = result.user
-		userStore.setUsername(user.username || form.username)
-		message.success('\u767b\u5f55\u6210\u529f')
+		userStore.setUsername(user.username)
+		userStore.setUserId(String(user.id))
+		message.success('登录成功')
 		await router.replace(getRedirectPath())
 	} catch (error) {
 		console.log(error)

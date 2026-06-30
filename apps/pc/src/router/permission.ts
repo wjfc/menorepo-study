@@ -33,7 +33,7 @@ router.beforeEach(async (to) => {
 		return true
 	}
 
-	if (!userStore.token) {
+	if (!userStore.token || !userStore.userId) {
 		return {
 			path: LOGIN_PATH,
 			query: {
@@ -47,7 +47,7 @@ router.beforeEach(async (to) => {
 		return true
 	} else {
 		try {
-			const menus = await getUserPermissionData()
+			const menus = await getUserPermissionData(userStore.userId)
 			userStore.setMenus(menus)
 			const dynamicRoutes = generateRoutes(menus)
 			dynamicRoutes.forEach((route) => {

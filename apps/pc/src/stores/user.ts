@@ -5,6 +5,7 @@ import type { BackendMenu } from '@/router/types'
 export const useUserStore = defineStore('user', () => {
 	const token = ref(localStorage.getItem('token') || '')
 	const username = ref(localStorage.getItem('username') || '')
+	const userId = ref(localStorage.getItem('userId') || '')
 	const menus = ref<BackendMenu[]>([])
 	const permissions = ref<string[]>([])
 
@@ -16,6 +17,11 @@ export const useUserStore = defineStore('user', () => {
 	function setUsername(value: string) {
 		username.value = value
 		localStorage.setItem('username', value)
+	}
+
+	function setUserId(value: string) {
+		userId.value = value
+		localStorage.setItem('userId', value)
 	}
 
 	function setMenus(value: BackendMenu[]) {
@@ -38,8 +44,10 @@ export const useUserStore = defineStore('user', () => {
 	return {
 		token,
 		username,
+		userId,
 		setToken,
 		setUsername,
+		setUserId,
 		setMenus,
 		menus,
 		permissions,
