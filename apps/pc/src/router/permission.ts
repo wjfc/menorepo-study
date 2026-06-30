@@ -3,6 +3,7 @@ import { notFoundRoute } from './constantRoutes'
 import { generateRoutes } from './generateRoutes'
 import { getUserPermissionData } from '@/api/user'
 import { useUserStore } from '@/stores/user'
+import { type BackendMenu } from '@/router/types'
 
 let hasAddedDynamicRoutes = false
 let hasAddedNotFoundRoute = false
@@ -19,13 +20,30 @@ export function resetDynamicRoutes() {
 	hasAddedNotFoundRoute = false
 }
 
+function getDefaultPath(menus: BackendMenu[]): string {
+	for (const menu of menus) {
+		if (menu.hidden) continue
+
+		if (menu.children?.length) {
+			const childPath = getDefaultPath(menu.children)
+			if (childPath) return childPath
+		}
+
+		if (menu.path) {
+			return menu.path
+		}
+	}
+
+	return '/empty'
+}
+
 router.beforeEach(async (to) => {
 	const userStore = useUserStore()
 
 	if (WHITE_LIST.has(to.path)) {
 		if (to.path === LOGIN_PATH && userStore.token) {
 			return {
-				path: '/home',
+				path: '/',
 				replace: true,
 			}
 		}
@@ -50,6 +68,7 @@ router.beforeEach(async (to) => {
 			const menus = await getUserPermissionData(userStore.userId)
 			userStore.setMenus(menus)
 			const dynamicRoutes = generateRoutes(menus)
+			const defaultPath = getDefaultPath(menus)
 			dynamicRoutes.forEach((route) => {
 				removeRouteCallbacks.push(router.addRoute(route))
 			})
@@ -58,6 +77,12 @@ router.beforeEach(async (to) => {
 				removeRouteCallbacks.push(router.addRoute(notFoundRoute))
 				hasAddedNotFoundRoute = true
 			}
+			removeRouteCallbacks.push(
+				router.addRoute({
+					path: '/',
+					redirect: defaultPath,
+				}),
+			)
 			return {
 				path: to.path,
 				query: to.query,
