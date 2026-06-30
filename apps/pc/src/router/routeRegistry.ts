@@ -53,4 +53,8 @@ export const routeRegistry: Record<
 	'/settings': {
 		component: () => import('@/views/SettingsView.vue'),
 	},
+
+	'/settings/menu': {
+		component: () => import('@/views/settings/SettingsMenusView.vue'),
+	},
 }

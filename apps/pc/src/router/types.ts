@@ -7,6 +7,6 @@ export interface BackendMenu {
 	icon?: string
 	permission: string
 	sort: number
-	hidden: boolean
+	hidden: boolean | number
 	children?: BackendMenu[]
 }

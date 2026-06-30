@@ -8,7 +8,9 @@
 			<a-tag color="gold">{{ highRiskCount }} 条高风险规则</a-tag>
 		</header>
 
-		<div class="settings-grid">
+		<RouterView v-if="!isSettingsIndex" />
+
+		<div v-else class="settings-grid">
 			<div class="panel">
 				<div class="panel-body">
 					<h2 class="section-title">构建开关</h2>
@@ -57,8 +59,11 @@
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { computed, reactive } from 'vue'
+import { useRoute } from 'vue-router'
 import { complianceRules, countHighRiskRules } from '@/features/complianceRules'
+
+const route = useRoute()
 
 const highRiskCount = countHighRiskRules()
 const form = reactive({
@@ -66,6 +71,7 @@ const form = reactive({
 	optimizeDeps: true,
 	chunkSize: 800,
 })
+const isSettingsIndex = computed(() => route.path === '/settings')
 </script>
 
 <style scoped lang="less">

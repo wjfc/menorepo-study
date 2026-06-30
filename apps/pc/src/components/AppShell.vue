@@ -78,6 +78,7 @@ import {
 	DatabaseOutlined,
 	ProfileOutlined,
 	LogoutOutlined,
+	MenuOutlined,
 } from '@ant-design/icons-vue'
 import { message, type MenuProps } from 'ant-design-vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -96,6 +97,7 @@ const menuIconMap = {
 	TeamOutlined,
 	DatabaseOutlined,
 	ProfileOutlined,
+	MenuOutlined,
 } satisfies Record<string, Component>
 type MenuIconKey = keyof typeof menuIconMap
 type MenuClickHandler = NonNullable<MenuProps['onClick']>
